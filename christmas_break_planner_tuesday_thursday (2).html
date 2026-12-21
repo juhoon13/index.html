@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Break Planner</title>
+<style>
+:root{--ink:#4c4657;--muted:#777083;--pink:#f7dce8;--lav:#e8e1f7;--blue:#dcecf7;--mint:#dff1e8;--cream:#fffaf3;--white:#fff;--line:#eee6ef;--accent:#a77caa}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff8f5,#f7f1fb);font-family:Arial,sans-serif;color:var(--ink);padding:24px}
+main{max-width:900px;margin:auto}.hero{background:var(--white);border-radius:26px;padding:28px;text-align:center;box-shadow:0 8px 28px #65507012}
+h1{margin:0 0 8px;font-size:clamp(28px,5vw,40px)}.sub{color:var(--muted);margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{border:0;border-radius:999px;padding:11px 16px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer}.tab.active{background:var(--lav);outline:2px solid #c9b8e7}
+.panel{display:none}.panel.active{display:block}.intro{margin:0 0 14px;color:var(--muted)}
+.progressbox{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:14px}.progressline{height:9px;background:#f0edf3;border-radius:20px;overflow:hidden;margin-top:8px}.bar{height:100%;width:0;background:linear-gradient(90deg,#d9b6d9,#a9c9df);transition:width .2s}
+.group{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #6550700b}.group h2{font-size:18px;margin:0 0 12px}.task{display:flex;gap:11px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line);line-height:1.35}.task:last-child{border-bottom:0}.task input{width:19px;height:19px;margin:1px 0 0;accent-color:#aa85b6;flex-shrink:0}.task:has(input:checked) span{text-decoration:line-through;color:#9a94a0}.time{font-weight:700;color:#94739b;min-width:105px;display:inline-block}.note{background:#fff7e8;border-radius:14px;padding:13px 15px;color:#76644b;font-size:14px;margin:14px 0}.reset{border:0;background:#f1eaf4;color:#65536c;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;margin:8px 0 24px}
+@media(max-width:560px){body{padding:13px}.hero{padding:22px 16px}.time{min-width:88px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div style="font-size:2rem">❄️ 🎀 ❄️</div>
+<h1>✨ My Christmas Break Planner ✨</h1>
+<p class="sub">A little structure, lots of fun, and time to recharge 💗</p>
+</header>
+<nav class="tabs" aria-label="Planner days">
+<button class="tab active" data-tab="weekdays">Weekdays</button>
+<button class="tab" data-tab="tuesday">Tuesday · Scan + Jiu-Jitsu</button>
+<button class="tab" data-tab="thursday">Thursday · Jiu-Jitsu</button>
+<button class="tab" data-tab="saturday">Saturday</button>
+<button class="tab" data-tab="sunday">Sunday Reset</button>
+</nav>
+
+<section class="panel active" id="weekdays">
+<p class="intro">A regular weekday routine for Monday, Wednesday and Friday.</p>
+<div class="progressbox"><strong class="progress">0 of 0 completed</strong><div class="progressline"><div class="bar"></div></div></div>
+<div class="group"><h2>☀️ Morning</h2>
+<label class="task"><input type="checkbox"><span><b class="time">7:30–8:00</b> Wake up, open the curtains and get ready for the day</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">8:15</b> Brush teeth and wash face</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">8:30</b> Breakfast</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">9:00</b> Movement, stretching or a little walk</span></label></div>
+<div class="group"><h2>🌷 Afternoon</h2>
+<label class="task"><input type="checkbox"><span><b class="time">12:00</b> Lunch</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">1:00</b> Quick tidy-up</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">1:30</b> Reading or quiet time</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">2:00</b> Main activity, project or something creative</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">3:00</b> Snack</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">3:30</b> Hobby, outside time or free choice</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">4:30</b> Free time</span></label></div>
+<div class="group"><h2>🌙 Evening</h2>
+<label class="task"><input type="checkbox"><span><b class="time">5:30–6:00</b> Dinner</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">After dinner</b> Brush teeth</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">8:30</b> Wind down, get cosy and put screens away</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">9:30</b> Bedtime</span></label></div>
+</section>
+
+<section class="panel" id="tuesday">
+<p class="intro">Your Tuesday routine: morning braces scan, then jiu-jitsu and your full hair routine.</p>
+<div class="progressbox"><strong class="progress">0 of 0 completed</strong><div class="progressline"><div class="bar"></div></div></div>
+<div class="group"><h2>☀️ Morning</h2>
+<label class="task"><input type="checkbox"><span><b class="time">7:30–8:00</b> Wake up and get ready</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">8:15</b> Brush teeth and wash face</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">After brushing</b> Braces scan — follow your orthodontist's instructions</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">8:30</b> Breakfast</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">9:00</b> Movement, stretching or a little walk</span></label></div>
+<div class="group"><h2>🌷 Afternoon</h2>
+<label class="task"><input type="checkbox"><span><b class="time">12:00</b> Lunch</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">1:00</b> Quick tidy-up</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">1:30</b> Reading or quiet time</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">2:00</b> Main activity or creative project</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">3:00</b> Snack</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">3:30</b> Hobby or free time</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">4:15</b> Get your jiu-jitsu things ready and change</span></label></div>
+<div class="group"><h2>🥋 Evening · Jiu-Jitsu + Hair</h2>
+<label class="task"><input type="checkbox"><span><b class="time">5:00–6:15</b> Jiu-jitsu</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Around 6:40</b> Get home and settle in</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">6:40–7:00</b> Dinner / snack and a little break (flexible)</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Around 7:00–8:30</b> Full hair routine, including drying (about 1 hour 30–40 minutes)</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Before bed</b> Brush teeth and get ready for bed</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">8:45</b> Wind down and relax</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">9:30</b> Bedtime</span></label></div>
+<div class="note">The dinner and hair start times are flexible. If dinner takes longer, just shift the hair routine a little later.</div>
+</section>
+
+<section class="panel" id="thursday">
+<p class="intro">Your Thursday routine: jiu-jitsu, then your full hair routine.</p>
+<div class="progressbox"><strong class="progress">0 of 0 completed</strong><div class="progressline"><div class="bar"></div></div></div>
+<div class="group"><h2>☀️ Morning</h2>
+<label class="task"><input type="checkbox"><span><b class="time">7:30–8:00</b> Wake up and get ready</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">8:15</b> Brush teeth and wash face</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">8:30</b> Breakfast</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">9:00</b> Movement, stretching or a little walk</span></label></div>
+<div class="group"><h2>🌷 Afternoon</h2>
+<label class="task"><input type="checkbox"><span><b class="time">12:00</b> Lunch</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">1:00</b> Quick tidy-up</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">1:30</b> Reading or quiet time</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">2:00</b> Main activity or creative project</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">3:00</b> Snack</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">3:30</b> Hobby or free time</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">4:15</b> Get your jiu-jitsu things ready and change</span></label></div>
+<div class="group"><h2>🥋 Evening · Jiu-Jitsu + Hair</h2>
+<label class="task"><input type="checkbox"><span><b class="time">5:00–6:15</b> Jiu-jitsu</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Around 6:40</b> Get home and settle in</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">6:40–7:00</b> Dinner / snack and a little break (flexible)</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Around 7:00–8:30</b> Full hair routine, including drying (about 1 hour 30–40 minutes)</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Before bed</b> Brush teeth and get ready for bed</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">8:45</b> Wind down and relax</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">9:30</b> Bedtime</span></label></div>
+<div class="note">The dinner and hair start times are flexible. If dinner takes longer, just shift the hair routine a little later.</div>
+</section>
+
+<section class="panel" id="saturday">
+<p class="intro">A flexible day — keep the basics and leave lots of room for fun.</p>
+<div class="progressbox"><strong class="progress">0 of 0 completed</strong><div class="progressline"><div class="bar"></div></div></div>
+<div class="group"><h2>☀️ Morning</h2>
+<label class="task"><input type="checkbox"><span><b class="time">Whenever</b> Wake up and get ready at your own pace</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Morning</b> Brush teeth and wash face</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Morning</b> Breakfast</span></label></div>
+<div class="group"><h2>🎨 The Day</h2>
+<label class="task"><input type="checkbox"><span><b class="time">Anytime</b> Do something fun or creative</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Anytime</b> Get outside or move around if you feel like it</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Anytime</b> Lunch and snacks</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Anytime</b> Free time, friends, family or hobbies</span></label></div>
+<div class="group"><h2>🌙 Evening</h2>
+<label class="task"><input type="checkbox"><span><b class="time">Evening</b> Dinner</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Before bed</b> Brush teeth and get cosy</span></label></div>
+</section>
+
+<section class="panel" id="sunday">
+<p class="intro">A calm reset to help you feel ready for the week ahead.</p>
+<div class="progressbox"><strong class="progress">0 of 0 completed</strong><div class="progressline"><div class="bar"></div></div></div>
+<div class="group"><h2>☀️ Morning Reset</h2>
+<label class="task"><input type="checkbox"><span><b class="time">7:30–8:00</b> Wake up</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">8:15</b> Brush teeth and wash face</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">8:30</b> Breakfast</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">9:00</b> Gentle activity or a walk</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">10:00</b> Clean and tidy your room</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">10:30</b> Shower</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">11:30</b> Start laundry</span></label></div>
+<div class="group"><h2>🧺 Afternoon Reset</h2>
+<label class="task"><input type="checkbox"><span><b class="time">12:00</b> Lunch</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">After laundry</b> Fold and put away clothes</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">2:00</b> Free time</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Later</b> Pack or organize anything needed for the week</span></label></div>
+<div class="group"><h2>🌙 Evening</h2>
+<label class="task"><input type="checkbox"><span><b class="time">5:30–6:00</b> Dinner</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">Before bed</b> Brush teeth and get ready for bed</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">8:30</b> Wind down</span></label>
+<label class="task"><input type="checkbox"><span><b class="time">9:30</b> Bedtime</span></label></div>
+</section>
+
+<button class="reset" id="reset">↻ Reset checkboxes for this day</button>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')], panels=[...document.querySelectorAll('.panel')];
+let current='weekdays';
+function update(panel){
+ const boxes=[...panel.querySelectorAll('input[type=checkbox]')], done=boxes.filter(x=>x.checked).length;
+ panel.querySelector('.progress').textContent=`${done} of ${boxes.length} completed`;
+ panel.querySelector('.bar').style.width=(boxes.length?done/boxes.length*100:0)+'%';
+}
+function load(id){
+ current=id;
+ panels.forEach(p=>{p.classList.toggle('active',p.id===id);});
+ tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===id));
+ const panel=document.getElementById(id);
+ panel.querySelectorAll('input[type=checkbox]').forEach((box,i)=>{
+   box.checked=localStorage.getItem('christmas-planner-'+id+'-'+i)==='true';
+   box.onchange=()=>{localStorage.setItem('christmas-planner-'+id+'-'+i,box.checked);update(panel);};
+ });
+ update(panel);
+}
+tabs.forEach(t=>t.addEventListener('click',()=>load(t.dataset.tab)));
+document.getElementById('reset').addEventListener('click',()=>{
+ const panel=document.getElementById(current);
+ panel.querySelectorAll('input[type=checkbox]').forEach((box,i)=>{
+   box.checked=false;localStorage.removeItem('christmas-planner-'+current+'-'+i);
+ });
+ update(panel);
+});
+load('weekdays');
+</script>
+</body>
+</html>
